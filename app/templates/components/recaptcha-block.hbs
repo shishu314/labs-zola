@@ -1,6 +1,7 @@
 {{#unless this.isTestEnvironment}}
   <GRecaptcha
     @size="invisible"
+    @onRender={{this.onCaptchaRendered}}
     @onSuccess={{this.onCaptchaResolved}}
   />
 {{/unless}}
