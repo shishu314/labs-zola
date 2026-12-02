@@ -1,9 +1,9 @@
 {{#unless this.isTestEnvironment}}
-  {{g-recaptcha
-    onRender=(action "onCaptchaRendered")
-    onSuccess=(action "onCaptchaResolved")
-    size="invisible"
-  }}
+  <GRecaptcha
+    @size="invisible"
+    @onRender={{this.onCaptchaRendered}}
+    @onSuccess={{this.onCaptchaResolved}}
+  />
 {{/unless}}
 
 {{#if this.reCaptchaWaiting}}

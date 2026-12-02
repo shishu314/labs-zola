@@ -13,8 +13,9 @@ export default class RecaptchaBlock extends Component {
 
   executeWhenRendered = false;
 
+  // ember-g-recaptcha passes its own component instance to onRender
   @action
-  onCaptchaRendered(widgetId) {
+  onCaptchaRendered({ widgetId }) {
     this.set('widgetId', widgetId);
 
     if (this.executeWhenRendered) {

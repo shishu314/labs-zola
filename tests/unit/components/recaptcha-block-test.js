@@ -40,8 +40,8 @@ module('Unit | Component | recaptcha-block', function (hooks) {
     test('it executes its own widget id, not the default widget', function (assert) {
       const first = this.createBlock();
       const second = this.createBlock();
-      first.onCaptchaRendered(0);
-      second.onCaptchaRendered(1);
+      first.onCaptchaRendered({ widgetId: 0 });
+      second.onCaptchaRendered({ widgetId: 1 });
 
       second.resolveCaptcha();
 
@@ -54,7 +54,7 @@ module('Unit | Component | recaptcha-block', function (hooks) {
       block.resolveCaptcha();
       assert.deepEqual(this.executed, [], 'nothing to execute yet');
 
-      block.onCaptchaRendered(3);
+      block.onCaptchaRendered({ widgetId: 3 });
       assert.deepEqual(this.executed, [3]);
     });
   });
